@@ -15,10 +15,10 @@ const { protect } = require("./controllers/authController.js");
 
 const nonProtectedRoutes = ["/user/login", "/user/isLoggedIn"];
 
-const DB = process.env.DATABASE_TEST_TAKING.replace(
-  "<USERNAME>",
-  process.env.DB_USERNAME
-).replace("<PASSWORD>", process.env.PASSWORD);
+const DB = `${process.env.Application__MongoDb__ConnectionString.replace(
+  "<PASSWORD>",
+  process.env.Application__MongoDb__Password,
+)}/${process.env.Application__MongoDb__DatabaseTestTaking}`;
 mongoose.connect(DB).then(() => console.log("DB connection successful"));
 
 const app = express();
@@ -40,7 +40,7 @@ app.use((req, res, next) => {
   }
 });
 
-const port = 7000;
+const port = 9000;
 app.listen(port, () => {
   console.log(`App running on port ${port}...`);
 });
