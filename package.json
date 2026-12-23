@@ -9,6 +9,7 @@
   "author": "Jonas",
   "license": "ISC",
   "dependencies": {
+    "@google-cloud/functions-framework": "^5.0.5",
     "@google-cloud/storage": "^9.1.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",

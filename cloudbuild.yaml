@@ -4,18 +4,21 @@ steps:
     args:
       - "-c"
       - |
-        gcloud functions deploy $_FUNCTION_NAME \
-          --runtime nodejs22 \
-          --trigger-http \
-          --entry-point $_ENTRY_POINT \
+        gcloud run deploy $_FUNCTION_NAME \
+          --base-image nodejs22 \
+          --function $_ENTRY_POINT \
+          --source . \
+          --allow-unauthenticated \
           --set-env-vars "BUCKET_NAME=test-taking-bucket,IMAGE_BASE_URL=https://storage.googleapis.com/<BUCKET_NAME>/<FILE_NAME>,JWT_EXPIRES_IN=1d,NODE_ENV=production,ORIGIN_URL_FOR_TESTS=https://test-taking.netlify.app,SALT_COST_FACTOR=10" \
-          --set-secrets "Application__MongoDb__ConnectionString=projects/$_PROJECT_ID/secrets/Application__MongoDb__ConnectionString:latest,Application__MongoDb__Password=projects/$_PROJECT_ID/secrets/Application__MongoDb__Password:latest,Application__MongoDb__DatabaseTestTaking=projects/$_PROJECT_ID/secrets/Application__MongoDb__DatabaseTestTaking:latest,JWT_SECRET_FOR_TESTS=projects/$_PROJECT_ID/secrets/JWT_SECRET_FOR_TESTS:latest" \
-          --region $_REGION
+          --set-secrets "Application__MongoDb__ConnectionString=Application__MongoDb__ConnectionString:latest,Application__MongoDb__Password=Application__MongoDb__Password:latest,Application__MongoDb__DatabaseTestTaking=Application__MongoDb__DatabaseTestTaking:latest,JWT_SECRET_FOR_TESTS=JWT_SECRET_FOR_TESTS:latest" \
+          --region $_REGION \
+          --project $_PROJECT_ID \
+          --quiet
 
 substitutions:
   _PROJECT_ID: "allprojects-424621"
-  _REGION: "us-central1"
+  _REGION: "us-west3"
   _FUNCTION_NAME: "spellings-function"
   _ENTRY_POINT: "spellingsApi"
 
-timeout: "600s"
+timeout: "1200s"
